@@ -294,7 +294,7 @@ reference distribution for the replacement record that fixes $\kappa$.
 
 \section{Noisy counts on the credit register}\label{c10:sec-counts}
 
-The pipeline runs the supervision department's proposal on the synthetic credit
+Naledi ran the supervision department's proposal through the pipeline on the synthetic credit
 register of Chapter~\ref{ch:credit}, and the results show both readings of the
 guarantee at work. The release publishes, for the first vintage, a noisy count of
 live loans in each of 814 occupied cells of sector, region and size class, of which
@@ -549,6 +549,8 @@ were trained on. A release described as private should state a mechanism, a
 relation, a unit and an accountant, and if it cannot state all four it should be
 assessed as a scenario release.
 
+\input{additions/regimes}
+
 \section{Two regimes in one record}
 
 The chapter asked what a privacy-loss parameter commits an institution to, in the
@@ -575,7 +577,11 @@ how the releases relate. An institution that wants both should hold both, runnin
 a formal accountant for the programme budget and a scenario assessment for each
 release decision, reporting them separately with their assumptions. They meet at
 \eqref{c10:eq-ceiling}, and for a differentially private release the scenario
-assessment is then needed only to argue for $\kappa$.
+assessment is then needed only to argue for $\kappa$. That division also settles which
+regime answers an adversary who reads the protocol and adapts
+(Section~\ref{new:strategic}). A new attack procedure is bounded by the ceiling. New
+outside information raises $\kappa$, and only the declaration and access control
+govern that.
 
 Grace read the decision record for the monthly counts some months later. It named
 $\varepsilon$, the add-or-remove relation, the loan as the unit, the accountant and
@@ -584,7 +590,6 @@ baseline it had argued for that adversary, and the ceiling that followed. She ha
 no question to ask about the parameter. Her one note concerned the unit, and asked
 why the record protected loans when the law protected borrowers.
 
-\input{additions/regimes}
 
 \begin{inpractice}[In practice: a release that carries a privacy parameter]
 Record four things beside $\varepsilon$ and $\delta$: the neighbouring relation,
