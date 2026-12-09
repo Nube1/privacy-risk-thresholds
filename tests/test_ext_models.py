@@ -35,7 +35,9 @@ def test_estimated_generator_from_counts_is_example_19_6():
 def test_graph_estimator_recovers_a_chain_from_simulated_paths():
     rng = np.random.default_rng(1)
     k = 4
-    true = rng.uniform(0.05, 0.15, (k, k)); np.fill_diagonal(true, 0); np.fill_diagonal(true, -true.sum(1))
+    true = rng.uniform(0.05, 0.15, (k, k))
+    np.fill_diagonal(true, 0)
+    np.fill_diagonal(true, -true.sum(1))
     counts, time = np.zeros((k, k)), np.zeros(k)
     for _ in range(400):
         s, t = int(rng.integers(k)), 0.0
@@ -43,10 +45,15 @@ def test_graph_estimator_recovers_a_chain_from_simulated_paths():
             q = -true[s, s]
             wait = rng.exponential(1 / q)
             if t + wait > 10:
-                time[s] += 10 - t; break
-            time[s] += wait; t += wait
-            p = true[s].copy(); p[s] = 0
-            nxt = int(rng.choice(k, p=p / p.sum())); counts[s, nxt] += 1; s = nxt
+                time[s] += 10 - t
+                break
+            time[s] += wait
+            t += wait
+            p = true[s].copy()
+            p[s] = 0
+            nxt = int(rng.choice(k, p=p / p.sum()))
+            counts[s, nxt] += 1
+            s = nxt
     assert np.abs(estimate_generator(counts, time) - true).max() < 0.05
 
 

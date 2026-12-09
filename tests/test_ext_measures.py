@@ -9,7 +9,8 @@ def test_example_3_3_five_figures():
     F = {"A": 12, "B": 10, "C": 3, "D": 5, "E": 10}
     keys = list("AAABBCDE")
     f = {k: keys.count(k) for k in set(keys)}
-    pros = np.mean([1 / f[k] for k in keys]); pop = np.mean([1 / F[k] for k in keys])
+    pros = np.mean([1 / f[k] for k in keys])
+    pop = np.mean([1 / F[k] for k in keys])
     assert pros == pytest.approx(0.625) and len(set(keys)) / 8 == 0.625
     assert pop == pytest.approx(0.1354, abs=1e-4) and pros / pop == pytest.approx(4.6, abs=0.02)
     assert 1 / np.mean([f[k] for k in keys]) == 0.5
@@ -38,7 +39,6 @@ def test_algorithm_3_2_checks():
 
 
 def test_chapter4_examples():
-    import math
     from privacy_risk.uncertainty import binomial_upper, certification_replicates
     assert round(binomial_upper(127, 1200), 4) == 0.1216
     assert max(x for x in range(100, 140) if binomial_upper(x, 1200) <= 0.12) == 125
@@ -80,14 +80,17 @@ def test_chapters7_8_examples():
     cells = ((30, 400), (9, 150), (2, 60))
     assert [round(u(k, n), 3) for k, n in cells] == [0.1, 0.102, 0.101]
     assert [round(u(k, n, 0.05 / 3), 3) for k, n in cells] == [0.108, 0.116, 0.123]
-    ps = lambda h, cf, ca: (cf + ca) / (h + cf)
+    def ps(h, cf, ca):
+        return (cf + ca) / (h + cf)
     assert (ps(1, 1, 0), round(ps(10, 1, .5), 3), round(ps(1, 5, .5), 3)) == (0.5, 0.136, 0.917)
     pts = {"A": (.08, .40), "B": (.15, .70), "C": (.35, .86), "D": (.46, .90)}
-    s = lambda i, j: (pts[j][1] - pts[i][1]) / (pts[j][0] - pts[i][0])
+    def s(i, j):
+        return (pts[j][1] - pts[i][1]) / (pts[j][0] - pts[i][0])
     assert [round(x, 2) for x in (s("C", "D"), s("B", "C"), s("A", "B"), s("B", "D"))] == [0.36, 0.8, 4.29, 0.65]
     e = 1 / 1.23
     a = 0.2 / (1 + 0.25 ** e)
-    S = lambda r1, r2: r1 ** -0.23 + 0.25 * r2 ** -0.23
+    def S(r1, r2):
+        return r1 ** (-0.23) + 0.25 * r2 ** (-0.23)
     assert round(a, 3) == 0.151 and round(0.2 - a, 3) == 0.049
     assert [round(S(*x), 3) for x in ((a, 0.2 - a), (.16, .04), (.1, .1))] == [2.045, 2.048, 2.123]
 
@@ -97,9 +100,9 @@ def test_chapter9_examples():
     assert round(1 - .96 * .98 * .99, 3) == 0.069
     loans = list(itertools.product([1, 2, 3], repeat=2))
     r1, r2 = {}, {}
-    for l in loans:
-        r1.setdefault(l[1], []).append(l)
-        r2.setdefault(l[0], []).append(l)
+    for loan in loans:
+        r1.setdefault(loan[1], []).append(loan)
+        r2.setdefault(loan[0], []).append(loan)
     hits = sum(set(r1[t[1]]) & set(r2[t[0]]) == {t} for t in loans)
     assert hits == 9 and all(len(v) == 3 for v in list(r1.values()) + list(r2.values()))
 
@@ -108,7 +111,8 @@ def test_chapter10_examples():
     import math
     e = math.e
     assert (round(e * .02, 3), round(e * .05, 3)) == (0.054, 0.136)
-    post = lambda eps, p: math.exp(eps) * p / (math.exp(eps) * p + 1 - p)
+    def post(eps, p):
+        return math.exp(eps) * p / (math.exp(eps) * p + 1 - p)
     assert [round(post(1, .1), 3), round(post(4, .1), 3), round(post(1, 1 / 3), 3), round(post(4, 1 / 3), 3)] == [0.232, 0.858, 0.576, 0.965]
 
 
@@ -132,20 +136,22 @@ def test_chapter12_examples():
 
 
 def test_chapter13_examples():
-    import math
     from scipy.special import iv
     from scipy.stats import norm
-    ppv = lambda p, s, q: p * s / (p * s + (1 - p) * (1 - q))
+    def ppv(p, s, q):
+        return p * s / (p * s + (1 - p) * (1 - q))
     assert round(ppv(.0243, .225, .9885), 3) == 0.328 and round(ppv(.0243, .225, .989), 3) == 0.337
     assert round(54.675 / (54.675 + 9757 * .0115), 3) == 0.328
-    post = lambda lam: lam / iv(1, 2 * lam)
+    def post(lam):
+        return lam / iv(1, 2 * lam)
     assert [round(post(x), 3) for x in (.1, 1.35, 3)] == [0.995, 0.448, 0.049]
     assert round(2 * norm.cdf(.1 / 1.2) - 1, 3) == 0.066
     assert 2 * norm.cdf(5) - 1 > 0.9999994
 
 
 def test_chapter14_examples():
-    import json, math
+    import json
+    import math
     from privacy_risk.proposals import validate_proposals
     from privacy_risk.uncertainty import binomial_upper as u
     schema = {"g": (int, 1, 100), "e": (int, 1, 8), "c": (int, 1, 10), "sd": (float, 0.1, 2.0)}
@@ -162,7 +168,8 @@ def test_chapter14_examples():
         except ValueError:
             pass
     assert len(validate_proposals(batch(.25), schema)) == 1
-    H = lambda pi, p: -(pi * math.log(p) + (1 - pi) * math.log(1 - p))
+    def H(pi, p):
+        return -(pi * math.log(p) + (1 - pi) * math.log(1 - p))
     assert (round(H(.2, .2), 3), round(H(.2, .05), 3), round(H(.2, .05) - H(.2, .2), 3)) == (0.5, 0.64, 0.14)
     assert [round(u(k, 600, .01), 3) for k in (257, 222, 87)] == [0.477, 0.417, 0.182]
     assert round(u(60, 600, .01), 3) == 0.132
@@ -176,7 +183,8 @@ def test_chapter15_examples():
     for s, want in ((.3, [.064, .592, .340, .004]), (.75, [.228, .325, .298, .149])):
         L = norm.pdf(.65, x, s)
         assert list((L / L.sum()).round(3)) == want
-    gaps = lambda stated: [abs(a - b) for a, b in zip(stated, (9 / 40, 19 / 40, 16 / 20))]
+    def gaps(stated):
+        return [abs(a - b) for a, b in zip(stated, (9 / 40, 19 / 40, 16 / 20))]
     assert round(float(np.mean(gaps((.2, .45, .8)))), 3) == 0.017
     assert round(float(np.mean(gaps((.15, .35, .62)))), 3) == 0.127
     b = u(1000, 11000)
@@ -184,7 +192,6 @@ def test_chapter15_examples():
 
 
 def test_chapter16_17_examples():
-    import math
     from privacy_risk.governance import GovernanceThreshold, decide, missing_elements
     from privacy_risk.uncertainty import binomial_upper as u, certification_replicates as c
     assert (c(.12), c(.12, .04), c(.12, .01)) == (24, 26, 37)
@@ -204,7 +211,6 @@ def test_chapter16_17_examples():
 
 
 def test_chapters_5_to_8_examples():
-    import math
     from scipy.stats import binom
     from privacy_risk.sequential import anytime_upper, attack_threshold
     from privacy_risk.uncertainty import binomial_upper as u
@@ -236,11 +242,12 @@ def test_chapters_9_to_12_examples():
     assert round(1 - 0.96 * 0.98 * 0.99, 3) == 0.069
     # nine loans, two releases: release 1 shows v2, release 2 shows v1, pseudonyms shared
     loans = list(itertools.product((1, 2, 3), repeat=2))
-    solo = np.mean([1 / sum(1 for l in loans if l[1] == t[1]) for t in loans])
-    pooled = np.mean([1 / sum(1 for l in loans if l[1] == t[1] and l[0] == t[0]) for t in loans])
+    solo = np.mean([1 / sum(1 for o in loans if o[1] == t[1]) for t in loans])
+    pooled = np.mean([1 / sum(1 for o in loans if o[1] == t[1] and o[0] == t[0]) for t in loans])
     assert solo == pytest.approx(1 / 3) and pooled == 1.0
     assert round(math.e * 0.02, 3) == 0.054 and round(math.e * 0.05, 3) == 0.136
-    odds = lambda p, eps: math.exp(eps) * p / (math.exp(eps) * p + 1 - p)
+    def odds(p, eps):
+        return math.exp(eps) * p / (math.exp(eps) * p + 1 - p)
     assert [round(odds(p, e), 3) for p, e in ((0.1, 1), (0.1, 4), (1 / 3, 1), (1 / 3, 4))] == [0.232, 0.858, 0.576, 0.965]
     y = np.array([8.2, 8.9, 9.6])
     for sd, post in ((0.75, [0.216, 0.428, 0.355]), (0.375, [0.042, 0.650, 0.308])):

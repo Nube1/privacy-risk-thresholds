@@ -35,7 +35,8 @@ def test_flip_rate_formula_and_simulation_agree():
 
 
 def test_flip_rate_refusals_and_zero_sd():
-    rule = lambda x: x[0] > 0.12
+    def rule(x):
+        return x[0] > 0.12
     assert decision_flip_rate(rule, [0.11], [0.0], 100)["rate"] == 0.0
     with pytest.raises(ValueError):
         decision_flip_rate(rule, [0.11], [-0.01], 100)
@@ -57,7 +58,7 @@ def test_stress_gate_example_21_6():
 
 def test_postprocessing_inequality_for_randomised_response():
     p, q = [0.75, 0.25], [0.25, 0.75]
-    l, r, ok = postprocessing_bound(p, q, [1, 0], math.log(3))
-    assert ok and l == pytest.approx(0.75) and r == pytest.approx(0.75)
+    lo, r, ok = postprocessing_bound(p, q, [1, 0], math.log(3))
+    assert ok and lo == pytest.approx(0.75) and r == pytest.approx(0.75)
     assert postprocessing_bound(p, q, [0.3, 0.9], math.log(3))[:2] == pytest.approx((0.45, 2.25))
     assert postprocessing_bound(p, q, [0.6, 0.6], math.log(3))[:2] == pytest.approx((0.6, 1.8))
