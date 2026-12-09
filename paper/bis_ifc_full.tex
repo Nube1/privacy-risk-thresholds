@@ -1243,7 +1243,7 @@ reading precisions in Table \ref{tab:replication}.
 Appendix \ref{sec:sequential-evidence} reports what these devices give on the
 credit release system of Section \ref{sec:eval}. Twenty looks at a fixed-sample
 bound put it below the true risk in 21 per cent of 500 runs, against 0 per cent
-for the confidence sequence, at the cost of an interval wider by a ratio of 1.05.
+for the confidence sequence, at the cost of a mean upper bound higher by a ratio of 1.05.
 An adversary's threshold set by its payoffs changes what it collects from the
 same attack. And the programme floor of Section \ref{sec:eval-programme} can
 absorb a divergence of well under $10^{-3}$ before its bound reaches the
@@ -1441,7 +1441,7 @@ it negative binomial with the same dispersion, so the law is identified from the
 sample cell counts, and the fit recovers a mean population cell size of 14.83
 against a truth of 14.88, within 1 per cent. The closure property fails its own
 check, however: the fitted dispersion rises from 0.33 at $\pi = 0.02$ to 0.51 at
-$\pi = 0.2$, where the model says it should not move. That drift is evidence of
+$\pi = 0.2$ and 0.59 at $\pi = 0.5$, where the model says it should not move. That drift is evidence of
 misfit, and it belongs in falsification test 2 of Section \ref{sec:falsify}. Figure
 \ref{fig:journ} compares the resulting $\rho$ with the truth across sampling
 fractions. The model-based estimate is conservative at every sampling
@@ -1807,8 +1807,10 @@ Composition was run on this file under the same condition as Section
 so that a record can be matched across them. Four public-use files cut from one
 census sample would not carry common record identifiers, and an adversary would
 then have to link them through the published fields; we did not measure that case
-on the census file. With the shared identifier, four releases were built by
-dropping one key component at a time, each with a minimum cell count of three.
+on the census file. With the shared identifier, four releases were built, each with a minimum cell
+count of three: three drop one key component each (experience, schooling, and the
+area code), and the fourth keeps every component but coarsens experience to
+ten-year bands.
 Their marginal risks are 0.138, 0.030, 0.118 and 0.096, so the union bound is
 0.381. The pooled adversary reaches 0.709, which is 1.86 times that bound, and
 60.7 per cent of targets are uniquely identified by the intersection although none
@@ -1968,7 +1970,9 @@ more. The adversary does not observe the number of moves, and
 Which rate goes into it decides the answer. Pooled over all cells, arrivals and
 departures together average 2.7 per cell per transition, and \eqref{eq:diffpost}
 returns 0.45. The cells that show a unit change are a little quieter, averaging
-2.4 moves, and at the rate of the cell in question the model returns 0.65. The
+2.4 moves. Evaluating the posterior at each such cell's own rate and averaging over
+those cells gives 0.65; this is a mean of per-cell posteriors, not the posterior at
+one cell's rate. The
 realised share of unit changes that were in fact a single move is also 0.65, so
 the per-cell Poisson model passes the calibration test of Section
 \ref{sec:falsify} (test 1) on this register, and the pooled rate understates the
@@ -3633,7 +3637,8 @@ institution that watches its own simulation is not making that statement.
 
 The inferential cost of optional stopping is a wider interval, and it is small. On the same
 counts the fixed-sample upper bound is 0.281 and the anytime bound is
-0.296, a ratio of 1.05 over the runs of the study.
+0.296, averaged over the runs of the study. The ratio of these mean upper bounds is
+1.05; it is a ratio of upper bounds, not of interval widths.
 
 \input{generated/table_anytime}
 

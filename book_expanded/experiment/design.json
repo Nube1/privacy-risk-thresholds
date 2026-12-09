@@ -1,0 +1,12 @@
+{
+  "seed": 9122026,
+  "replicates": 25000,
+  "risk_tolerance": 0.10,
+  "alpha": 0.05,
+  "audit_draws": 600,
+  "horizons": [1, 5, 10],
+  "registers": {"Low": 0.025, "Boundary": 0.10, "High": 0.16},
+  "challenge_gain": 0.008,
+  "evaluation_gain": 0.016,
+  "stratum_offset": 0.01
+}

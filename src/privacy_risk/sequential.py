@@ -257,4 +257,7 @@ def monitoring_study(true_risk: float, replicates: int, looks: int, runs: int,
             "anytime_error_rate": anytime_failures / int(runs),
             "fixed_upper_mean": float(np.mean(fixed_widths)),
             "anytime_upper_mean": float(np.mean(anytime_widths)),
-            "width_ratio": float(np.mean(anytime_widths) / np.mean(fixed_widths))}
+            # Despite its name, this is a ratio of mean upper bounds, not of interval
+            # widths; the key is kept so that stored results still load.
+            "width_ratio": float(np.mean(anytime_widths) / np.mean(fixed_widths)),
+            "upper_bound_ratio": float(np.mean(anytime_widths) / np.mean(fixed_widths))}

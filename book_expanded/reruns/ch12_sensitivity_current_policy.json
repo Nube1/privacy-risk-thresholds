@@ -1,0 +1,54 @@
+{
+ "release": "state_code, puma/100, education/4, experience/10, k_min = 1",
+ "seed": 20260904,
+ "scenarios": [
+  {
+   "file": "census",
+   "covariate_sd": 0.25,
+   "successes": 1620,
+   "trials": 3000,
+   "rate": 0.54,
+   "upper": 0.5551003244479294
+  },
+  {
+   "file": "census",
+   "covariate_sd": 0.5,
+   "successes": 1329,
+   "trials": 3000,
+   "rate": 0.443,
+   "upper": 0.4581206384786711
+  },
+  {
+   "file": "census",
+   "covariate_sd": 1.0,
+   "successes": 1070,
+   "trials": 3000,
+   "rate": 0.3566666666666667,
+   "upper": 0.3713177543245901
+  },
+  {
+   "file": "loans",
+   "covariate_sd": 20.0,
+   "successes": 538,
+   "trials": 3000,
+   "rate": 0.17933333333333334,
+   "upper": 0.19125097404790073
+  },
+  {
+   "file": "loans",
+   "covariate_sd": 40.0,
+   "successes": 411,
+   "trials": 3000,
+   "rate": 0.137,
+   "upper": 0.14775510928987062
+  },
+  {
+   "file": "loans",
+   "covariate_sd": 80.0,
+   "successes": 280,
+   "trials": 3000,
+   "rate": 0.09333333333333334,
+   "upper": 0.10253261366054343
+  }
+ ]
+}

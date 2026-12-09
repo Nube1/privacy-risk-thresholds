@@ -1,0 +1,44 @@
+\subsection{A decision when the two checks disagree}
+Suppose an authority has promised a borrower-level privacy budget for the whole year and also requires an empirical check for a particularly exposed subgroup. A mechanism operating on individual loans must first establish the borrower-level guarantee under the stated contribution bounds and composition rule. A passing subgroup audit cannot establish that property. Conversely, a valid mechanism-level account does not automatically satisfy a separate policy limit on a particular linkage outcome. When both promises are binding, record both and require both. No regime takes general precedence over the other. Each promise binds where the institution has made it, and either can block a release. Where only one promise has been made, the record says which, and the other appears as reported information. When a check fails, revise the product, restrict its access or refer the decision under the stated mandate.
+
+A newly observed class of adversary is grounds to reopen the declared model. The replacement product may use a mechanism with a provable privacy guarantee. Its record identifies the neighbouring datasets, protected unit, parameters, implementation and releases already charged to the accountant. Prior publications must remain in the access history. Applying a new mechanism to the next product cannot retrospectively amend the earlier products.
+
+The implementation review can use the privacy hazards and deployment questions in \citet{near2025}; institutional oversight of de-identification and access is discussed in \citet{garfinkel2023}.
+
+\subsection{An adversary who adapts to the protocol}\label{new:strategic}
+A published protocol tells a capable adversary which attacks were registered. It can then choose a procedure that was not, or seek information the declaration did not contemplate. These are two different moves, and the two regimes treat them differently.
+
+The first move, a new procedure on the same information, is outside the declared-attack certificate, which covers registered procedures only. A held-out challenge of the kind in Section~\ref{new:experiment} samples some of these procedures, but it does not bound the best one. A formal mechanism does bound it. By Proposition~\ref{c10:prop-ceiling}, every attack rule, including one chosen after reading the protocol, succeeds with probability at most $e^{\varepsilon}\kappa+\delta$, given the baseline $\kappa$. This inequality is also where the two regimes can be compared in one unit. A declared-attack bound $U$ and a ceiling $e^{\varepsilon}\kappa^\ast+\delta$ are both probabilities of success for a stated target and can be set against the same tolerance.
+
+The second move, new auxiliary information, raises the baseline. No property of the mechanism controls it, as the result of \citet{kifer2011} implies, so a formal guarantee leaves this move to the institution's argument for $\kappa^\ast$ and to access control. An insider who knows a published value exactly (Proposition~\ref{c18:prop-insider}) is the limiting case, governed by access and not by any floor or parameter. An operator who reruns an audit until it passes is a third kind of strategic actor, controlled by the registration rules of Chapter~\ref{ch:monitoring}.
+
+The rule follows. Use the declared-attack audit where the recipients are known, access is controlled, and the declared procedures cover the plausible ones. Reopen the decision when the held-out challenge fails, when a new class of procedure is observed, or when the product goes to recipients who can choose their method after release, such as a public download. The reopened decision can restrict access, change the product, or adopt a formal mechanism whose ceiling meets the tolerance at a baseline the institution can defend. Moving to a formal mechanism does not remove the need to declare an adversary, because the baseline is a property of one. What it removes is the need to enumerate that adversary's procedures. The record states which recipients the release assumes, and the limits section names the moves that neither regime covers.
+
+\subsection{The equilibrium a published protocol implies}\label{new:equilibrium}
+The rule above says when to reopen a decision. It does not say which adversaries to declare in the first place. A simple game answers that question for information an adversary must pay to acquire.
+
+The institution publishes its protocol and a protection level $\theta$ from an ordered menu, and commits to them. Less protection gives more access. The adversary then chooses a procedure $a$ from a set $\mathcal A$ that includes a free procedure $a_0$ using only what it already holds. It gains $V$ from a success and pays $c(a)\ge0$ per attempt for the information and effort $a$ requires. Its expected payoff per attempt is $VR(\theta,a)-c(a)$, and a best response $a^\ast(\theta)$ maximises it. The institution moves first, so the equilibrium is a leader--follower one: the institution chooses the least protective $\theta$ at which the best response meets the tolerance, $R(\theta,a^\ast(\theta))\le\tau$.
+
+\begin{proposition}[Best responses are worth their cost]\label{new:prop-gain}
+For every $\theta$, the best response lies in the gain set
+\[
+ G(\theta)=\{a\in\mathcal A:\ c(a)\le V\,[R(\theta,a)-R(\theta,a_0)]\}\cup\{a_0\}.
+\]
+Write $k_{\mathrm{eq}}$ for the least protective level that meets the tolerance against the best response, $k_G$ for the least protective level at which every member of $G(\theta)$ meets it, and $k_P$ for the least protective level at which every procedure with $c(a)\le V\sup_\theta R(\theta,a)$ meets it. On a common ordered menu, $k_{\mathrm{eq}}$ is no more protective than $k_G$, and $k_G$ is no more protective than $k_P$.
+\end{proposition}
+
+\begin{proof}
+The free procedure is always available, so $VR(\theta,a^\ast)-c(a^\ast)\ge VR(\theta,a_0)$, which is membership of $G(\theta)$. If every member of $G(\theta)$ meets the tolerance at $\theta$, so does $a^\ast(\theta)$, and the equilibrium can choose $\theta$. Each member of $G(\theta)$ satisfies $c(a)\le VR(\theta,a)\le V\sup R$, so the second set contains the first at every $\theta$.
+\end{proof}
+
+The proposition gives a declaration rule that needs no exact model of the adversary. Declare every procedure whose cost could be below its gain at the proposed protection, using an upper bound on $V$ and lower bounds on costs. Overstating $V$ or understating a cost enlarges the gain set and makes the floor more protective, never less. The exact equilibrium needs $V$ and every cost to be known, and it moves with small errors in either.
+
+\begin{table}[htbp]\centering\small
+\caption{Floors on the synthetic credit register at tolerance 0.12, using the stored true risks of the three declared attacks at every floor from 300 to 1. Costs are per attempt, in units of the adversary's value $V$ of one success, and are illustrative. Gain-set floor: every attack worth its cost at that floor meets the tolerance. All-paying floor: every attack whose cost is below its largest possible gain meets it.}\label{new:tab-eq}
+\input{experiment/equilibrium.tex}
+\end{table}
+
+Table~\ref{new:tab-eq} applies the game to the release chain of Chapter~\ref{ch:monitoring}. Alone, the three attacks need floors of 1, 40 and 100. When the history and the exposure readings cost little, the adversary pays for both, and every rule gives 100. At costs of 0.04 and 0.10 the equilibrium floor drops to 40. At that floor the history attack nets 0.080 per attempt against 0.069 for the attack that adds exposure, so the adversary stops at the history. The margin is 0.011 of $V$. The exposure attack still gains 0.131 over the free attack, more than it costs, so it stays in the gain set, and the robust floor remains 100. Only when exposure costs 0.20 does the gain set drop it and allow 40. When neither acquisition pays, the floor is 1.
+% source: experiment/last_mile.json (equilibrium); paper/publication_versions/chain_audit.json truth
+
+The record should carry the bound on $V$, the cost bounds and the gain set they imply. A journalist's value of a single identification may be large and partly non-monetary. In that case the gain set includes every procedure, and the rule reduces to declaring them all. The game also omits several features: costs that fall over time, adversaries who learn across releases, several adversaries pooling what they hold, and uncertainty about the tolerance itself. A cost that falls over time belongs on the review clock of Section~\ref{c07:sec-clocks}. The game covers the acquisition of information. The formal ceiling covers the choice of procedure. Neither covers an insider whose information costs nothing.

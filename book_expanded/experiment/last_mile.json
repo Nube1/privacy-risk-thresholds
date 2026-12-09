@@ -1,0 +1,209 @@
+{
+ "census": {
+  "targets": 5000,
+  "covered": 4647,
+  "other_records": 29500,
+  "marginal": [
+   0.13756159597700773,
+   0.02960857142857143,
+   0.11775350836379499,
+   0.09559745254745253
+  ],
+  "exact_pooled": 0.708913852373343,
+  "lower_envelope": 0.22773348413047803,
+  "upper_envelope": 0.7920095666590579,
+  "independence": 0.7917319034439022,
+  "jensen_lower": 0.3933444262295082,
+  "mean_co_members": 1.3628147191736604,
+  "co_members_actual_multi": 0.2703059071729958,
+  "co_members_independent_multi": 0.0007330000022446717,
+  "by_releases": {
+   "1": {
+    "targets": 855,
+    "exact": 0.1965471734447793,
+    "independence": 0.1965471734447793,
+    "lower": 0.1965471734447793,
+    "upper": 0.1965471734447793
+   },
+   "2": {
+    "targets": 1939,
+    "exact": 0.936430167734964,
+    "independence": 0.9992841462460925,
+    "lower": 0.23524341182283423,
+    "upper": 1.0
+   },
+   "3": {
+    "targets": 1585,
+    "exact": 0.8917981072555206,
+    "independence": 0.9999997828370056,
+    "lower": 0.27114570672930294,
+    "upper": 1.0
+   },
+   "4": {
+    "targets": 268,
+    "exact": 0.5495646766169154,
+    "independence": 1.0000002558075578,
+    "lower": 0.3161069651741293,
+    "upper": 1.0
+   }
+  }
+ },
+ "nine_loans": {
+  "exact": 1.0,
+  "marginal": 0.3333333333333333,
+  "independence": 0.7832453213890808,
+  "upper": 1.0,
+  "lower": 0.3333333333333333
+ },
+ "equilibrium": {
+  "tolerance": 0.12,
+  "floors_by_adversary": {
+   "one release": 1,
+   "history": 40,
+   "history and exposure": 100
+  },
+  "rows": [
+   {
+    "cost_history": 0.0,
+    "cost_full": 0.0,
+    "equilibrium_floor": 100,
+    "best_response_at_floor": "history and exposure",
+    "declared_by_proposition": [
+     "one release",
+     "history",
+     "history and exposure"
+    ],
+    "robust_floor": 100,
+    "gain_floor": 100
+   },
+   {
+    "cost_history": 0.01,
+    "cost_full": 0.02,
+    "equilibrium_floor": 100,
+    "best_response_at_floor": "history and exposure",
+    "declared_by_proposition": [
+     "one release",
+     "history",
+     "history and exposure"
+    ],
+    "robust_floor": 100,
+    "gain_floor": 100
+   },
+   {
+    "cost_history": 0.02,
+    "cost_full": 0.05,
+    "equilibrium_floor": 100,
+    "best_response_at_floor": "history and exposure",
+    "declared_by_proposition": [
+     "one release",
+     "history",
+     "history and exposure"
+    ],
+    "robust_floor": 100,
+    "gain_floor": 100
+   },
+   {
+    "cost_history": 0.04,
+    "cost_full": 0.1,
+    "equilibrium_floor": 40,
+    "best_response_at_floor": "history",
+    "declared_by_proposition": [
+     "one release",
+     "history",
+     "history and exposure"
+    ],
+    "robust_floor": 100,
+    "gain_floor": 100
+   },
+   {
+    "cost_history": 0.08,
+    "cost_full": 0.2,
+    "equilibrium_floor": 40,
+    "best_response_at_floor": "history",
+    "declared_by_proposition": [
+     "one release",
+     "history",
+     "history and exposure"
+    ],
+    "robust_floor": 100,
+    "gain_floor": 40
+   },
+   {
+    "cost_history": 0.2,
+    "cost_full": 0.3,
+    "equilibrium_floor": 1,
+    "best_response_at_floor": "one release",
+    "declared_by_proposition": [
+     "one release"
+    ],
+    "robust_floor": 1,
+    "gain_floor": 1
+   }
+  ],
+  "risk": {
+   "one release": {
+    "300": 0.00992,
+    "200": 0.01194,
+    "150": 0.01523,
+    "100": 0.02183,
+    "75": 0.02634,
+    "50": 0.03331,
+    "40": 0.03847,
+    "30": 0.0462,
+    "20": 0.05754,
+    "15": 0.06334,
+    "10": 0.07116,
+    "5": 0.07895,
+    "1": 0.08583
+   },
+   "history": {
+    "300": 0.04038,
+    "200": 0.05453,
+    "150": 0.06311,
+    "100": 0.07936,
+    "75": 0.09266,
+    "50": 0.11073,
+    "40": 0.1196,
+    "30": 0.13303,
+    "20": 0.15181,
+    "15": 0.16186,
+    "10": 0.17383,
+    "5": 0.18315,
+    "1": 0.1884
+   },
+   "history and exposure": {
+    "300": 0.06175,
+    "200": 0.0786,
+    "150": 0.0913,
+    "100": 0.11619,
+    "75": 0.13312,
+    "50": 0.15561,
+    "40": 0.16938,
+    "30": 0.18865,
+    "20": 0.21274,
+    "15": 0.22863,
+    "10": 0.2442,
+    "5": 0.25659,
+    "1": 0.26316
+   }
+  }
+ },
+ "learning": {
+  "expansion": {
+   "before": 0.09817411932210045,
+   "after": 4.5419118824037884e-06
+  },
+  "gain_update": {
+   "prior_mean": 0.01,
+   "post_mean": 0.015238095238095238,
+   "post_upper_95": 0.019880624805440457
+  },
+  "tolerance": {
+   "signed": 0.038461538461538464,
+   "revised_severity": 0.0196078431372549,
+   "band": 0.25,
+   "relative_change": 0.4901960784313726,
+   "review_triggered": true
+  }
+ }
+}

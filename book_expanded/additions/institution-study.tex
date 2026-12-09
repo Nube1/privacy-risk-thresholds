@@ -1,0 +1,75 @@
+\section{A simulated committee with known ground truth}\label{new:experiment}
+What would change if the same evidence request went to a different committee? The synthetic credit register above supplies one class of worked example, but its joint risk depends on a particular exposure process. Here we construct a smaller experiment with an exactly known probability under each policy. This isolates two decisions: whether to require a bound and whether to spend some of a fixed audit budget looking beyond the individual release. The experiment compares operational rules. It cannot measure how a human committee deliberates, whether its authority is legitimate or whether affected people would accept its tolerance.
+
+\subsection{Targets, histories and information available to the committee}
+Each register has two equally prevalent strata. For each scenario with mean risk $p$, the stratum risks are $p-0.01$ and $p+0.01$. Draw a fresh target with replacement on each trial. Marginal counts are therefore binomial even though targets differ in susceptibility. These stylised registers consist of risk strata with known probabilities; the experiment requires no identifiable records. The three baseline means are 0.025, 0.10 and 0.16. We use tolerance 0.10, with equality defined as eligible under perfect knowledge.
+
+The baseline procedure ignores extra vintages. For the pooled challenge available to the committee, and independently for the evaluation scenario used only to score decisions, set
+\[
+ p_k(g)=1-(1-p_1)(1-g)^{k-1},\qquad k\in\{1,5,10\}.
+\]
+The design assigns $g=0.008$ to the challenge and $g=0.016$ to the evaluator. Conditional on earlier failure, each added vintage supplies a further chance $g$ in this marginal model. The offsets define the stratum-specific terminal risks at each horizon. This construction gives the evaluator a known advantage and the same target population. It does not estimate a transition law on an institutional register. It deliberately allows a committee to pass its own checks while missing a material feature of cumulative exposure.
+
+\subsection{Four decisions on paired evidence}
+Every practical rule receives a budget of 600 target trials per case. The point rule approves if the observed baseline success proportion on 600 trials is at most 0.10. The bound-only rule uses exactly the same outcomes and approves if the exact one-sided 95\% upper limit is at most 0.10. The protocol uses the first 300 baseline observations and 300 independent pooled-challenge observations. It requires both upper limits to pass. The oracle uses the evaluator's true $p_k$, with no measurement error. Signatures, mandates and other governance conditions are held fixed and satisfied in this simulation. The comparison isolates the statistical part of the protocol.
+
+\paragraph{What each decision is scored against.} All scores use the evaluator's true probability $p_k(0.016)$. The evaluator lies outside every committee's audit, so a score against it measures whether the declaration was adequate, not only whether the audit was precise. Four scores are reported, and each is reported separately.
+\begin{enumerate}
+\item \emph{Unsafe approval}: the policy approves when the evaluation risk exceeds 0.10. For a programme, the score is any unsafe approval along the trajectory.
+\item \emph{Unnecessary withholding}: the policy withholds when the evaluation risk is at most 0.10. In this design, each such case costs one unit of access.
+\item \emph{Calibration}: the upper bound covers the probability of the scenario it audited. This is a property of the bound for its own estimand, and it is not a score against the evaluator.
+\item \emph{Expected disclosure}: the expected number of successful identifications per incoming request, $\sum_j w_ja_jp_j$, assuming one attempt on each approved product.
+\end{enumerate}
+No weighting combines the scores into a single verdict. That requires the loss schedule of Chapter~\ref{ch:tolerance}. The claim tested is narrower: requiring a pooled challenge reduces unsafe approvals where cumulative exposure matters, and the cost is measured in unnecessary withholding. The truth here is known because the design specifies it. The study therefore shows how the rules behave under that design, not under a real register's risk law. The external test is the field study in Section~\ref{new:field}.
+
+Writing $c_n$ for the largest count satisfying $\Pr_{\tau}(X\leq c_n)\leq0.05$ gives $c_{600}=47$ and $c_{300}=21$. Under this design the exact protocol approval probability is
+\[
+  F_{300,p_1}(21)\;F_{300,p_k(0.008)}(21),
+\]
+where $F_{n,p}$ is the binomial distribution function. The product uses independent challenge and baseline draws. The requirement that both tests pass already gives a size bound for the null that at least one audited scenario exceeds tolerance: approval entails passing the unsafe coordinate. That argument makes no simultaneous confidence statement about all upper bounds and does not cover the evaluator when the evaluator lies outside the audit.
+
+\begin{table}[htbp]\centering\small
+\caption{Approvals per 100 synthetic requests, by policy. Each row represents 25,000 paired requests. The evaluation column gives the true pooled probability, on a zero-to-one scale.}\label{new:tab-approvals}
+\input{experiment/approvals.tex}
+\end{table}
+
+\subsection{Where a stricter decision helps, and what it costs}
+In the low register the ten-vintage risk is 0.157, although the declared baseline remains 0.025. Both single-scenario rules approved every simulated request. The protocol approved 2,370 of 25,000. Its approval probability was 90.52 percentage points lower than the bound-only policy (paired 95\% Monte Carlo interval for the reduction, 90.16 to 90.88 points). Yet the protocol's own pooled challenge has risk 0.093 and meets the chosen policy tolerance. The remaining unsafe approvals expose a gap in scenario coverage. Narrowing the binomial interval cannot resolve that gap. Indeed, with enough trials to measure both audited probabilities precisely, this protocol would almost always approve this unsafe case.
+
+The five-vintage low register tells the other half of the story. Its evaluation risk is 0.086. The stronger rule withheld 2,941 safe requests while the bound-only rule withheld none. The paired increase in unnecessary withholding was 11.76 percentage points (Monte Carlo interval, 11.37 to 12.16). Here safety refers to the population mean. The more exposed stratum has risk 0.096 in the five-vintage low case, and 0.110 in the one-vintage boundary case. A policy requiring every stratum to pass would classify the latter differently. Counting each safe approval as one unit of access makes this a real loss in the design. Multiplying the protocol approval probability by 0.086 gives approximately 0.076 expected successful disclosures per incoming request for one evaluation attempt per approved request. The alternative provides more access and permits approximately 0.086 such successes per request. Converting the two outcomes to a common welfare measure needs the valuation from Chapter~\ref{ch:tolerance}.
+
+At the boundary, for one vintage, the oracle approves every case by definition. The point rule approves 53.3\%, the bound-only rule 4.1\%, and the two-check rule 0.2\%. Requiring positive evidence of eligibility is expensive near equality. The high register is easy to reject. Values printed as 0.0 or 100.0 are rounded frequencies, not theoretical impossibility or certainty. The full results give counts and exact binomial approval probabilities for every cell. At one vintage in the low register, the 600-draw upper bound covered the declared baseline probability in 96.43\% of simulations. Coverage of that baseline measures calibration for its own estimand. Treating it as coverage of the ten-vintage evaluation risk would change the estimand. Across these simulations the largest possible marginal Monte Carlo standard error is 0.32 percentage points. The intervals above quantify simulation error conditional on this design; they say nothing about transferring the inputs to a real borrower population.
+
+\subsection{Following one programme through three decisions}
+Table~\ref{new:tab-chain} asks a different question. At each of the three checkpoints the programme submits its complete history for an independent audit. The horizon grows even if an earlier proposed approval would have been refused; this is a fixed stress trajectory, not a behavioural model of subsequent publication. The bound-based policies spend $0.05/3$ at each checkpoint. We count whether a trajectory ever approves a product whose evaluation risk exceeds 0.10. Under a valid audited model the union bound controls a family of three false-eligibility opportunities regardless of dependence. Here the evaluator can differ from that model.
+
+\begin{table}[htbp]\centering\small
+\caption{Programmes with at least one unsafe approval per 100 trajectories. Each register has 25,000 trajectories.}\label{new:tab-chain}
+\input{experiment/programme.tex}
+\end{table}
+
+For the low register the protocol rate is 2.62\% (Monte Carlo standard error 0.10 points), while the bound-only policy approves an unsafe product in every simulated trajectory. A value below five per cent in this scenario cannot be promoted to a guarantee over unseen evaluators. For instance, if the committee's challenge remained identical to the low baseline at all checkpoints while the evaluation risk increased as before, both protocol checks would pass with high probability at ten vintages. The written budget would remain intact and the risk target would still be missed.
+
+
+\subsection{Which assumption drives the difference?}
+Hold the evaluator's ten-vintage risk fixed at 0.157 and change only the information used by the committee's challenge. The exact probability that the protocol approves falls from 0.99998 when the audit challenge gains nothing across vintages, to 0.815 for a per-vintage gain of 0.004, to 0.098 for the design value 0.008. When the challenge matches the evaluator's gain of 0.016, the probability is about $4.5\times10^{-6}$. Figure~\ref{new:fig-sens} uses the exact binomial expression, so the curve has no Monte Carlo sampling error. Its horizontal axis is an assumption about information, for which local evidence would be needed. It explains why a fairer or more hostile challenge can matter more than an extra decimal place on the bound.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}
+\begin{axis}[width=.85\linewidth,height=5.7cm,xmin=0,xmax=.02,ymin=0,ymax=1.03,
+ xlabel={Additional success chance per vintage in the audit challenge},
+ ylabel={Approval probability},scaled x ticks=false,
+ xtick={0,.004,.008,.012,.016,.020},xticklabels={0,.004,.008,.012,.016,.020},
+ ytick={0,.25,.5,.75,1},grid=major,grid style={black!15},axis lines=left]
+\addplot[black,very thick] table[x=gain,y=approval,col sep=comma]{experiment/sensitivity.csv};
+\draw[dashed] (axis cs:.008,0)--(axis cs:.008,1);
+\draw[densely dotted,thick] (axis cs:.016,0)--(axis cs:.016,1);
+\end{axis}\end{tikzpicture}
+\caption{Low register after ten vintages. Dashed: the challenge used in the comparison. Dotted: the challenge matches the evaluation scenario. The true evaluation risk and the budget of 600 trials are fixed throughout.}\label{new:fig-sens}
+\end{figure}
+
+\paragraph{Changing the denominator.}
+If each of the nine design cells supplies the same number of requests, the bound-only rule approves 78,070 requests and 27,051 of these approvals concern unsafe cases (34.65\%). For the protocol those counts are 49,476 and 2,370 (4.79\%). Among the 75,000 genuinely eligible requests, the bound-only rule withholds 31.97\% and the protocol withholds 37.19\%. These are different denominators. The share of unsafe cases among approvals would change at a bank that receives a different mix of requests even if every cell's approval probability stayed fixed. For incoming proportions $w_j$, approval rates $a_j$ and true risks $p_j$, the relevant fraction is $\sum_j w_ja_j\mathbf{1}\{p_j>\tau\}/\sum_j w_ja_j$ when the denominator is positive. The corresponding expected success per request under one attempt on each authorised product is $\sum_j w_ja_jp_j$.
+
+\paragraph{Reproduction and scope.}
+The accompanying source includes \texttt{experiment/design.json}, \texttt{compare.py}, the generated tables and the cell-level results. The generator checks simulated approval rates against their analytic binomial probabilities. Each policy can be replayed from its design, counts and rule; human reconstruction of a signed record requires the independent-reader study in Chapter~\ref{ch:open}. The low, boundary and high cases are reported individually because the fraction of unsafe cases among approvals depends on how frequently those cases arrive.

@@ -4,10 +4,14 @@
 state-held-out pilot of the proposal model on the public Census file and a later
 comparison of linear, neural and quadratic proposers on the same file
 (\texttt{scripts/realdata\_neural\_pilot.py} and
-\texttt{scripts/realdata\_neural\_comparison.py}). Their linear baselines were
-not trained to convergence and their differences lie within bootstrap intervals,
-so they are not evidence for or against the procedure, and nothing in this paper
-rests on them.
+\texttt{scripts/realdata\_neural\_comparison.py}). In the comparison the one-layer, three-layer and quadratic
+proposers each have lower held-out log loss than the plain logistic baseline in all
+three state splits, and 11 of the 12 stored paired state-bootstrap intervals exclude
+zero (the exception is quadratic against three-layer in the third split). The
+differences are small, at most 0.007 in log loss per trial; the logistic baseline
+was not trained to convergence; each split resamples only nine held-out states; and
+the three splits overlap. The runs are one public file and one attack, so they are
+not evidence for or against the procedure, and nothing in this paper rests on them.
 
 \paragraph{Experiment and estimand.}
 Let $\mathcal D$ contain all development observations, candidate generation,

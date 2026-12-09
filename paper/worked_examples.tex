@@ -87,13 +87,19 @@ without any correction, which a fixed-sample bound does not allow.
 
 \begin{example}[Why the release chain stops at 150]\label{ex:length}
 Near the tolerance the cost of certification is set by the gap between the true
-risk and $\tau$. With the best fixed bet, the expected number of draws is about
+risk and $\tau$. With the best fixed bet, the expected-length proposition of the
+companion article bounds the expected number of draws by roughly
 $\log(1/\alpha)$ divided by the Kullback--Leibler divergence between
-$\mathrm{Bernoulli}(p)$ and $\mathrm{Bernoulli}(\tau)$ (the expected-length
-proposition of the companion article). For the full pooled attack at
-$k_{\min} = 150$, where the true risk is 0.091, that is about 720 draws, well
-within the cap of 3{,}000. At $k_{\min} = 100$ the true risk is 0.116, only 0.004
-below the tolerance, and the same calculation gives about 43{,}000 draws. The
+$\mathrm{Bernoulli}(p)$ and $\mathrm{Bernoulli}(\tau)$. We evaluate the
+proposition's bound (\texttt{expected\_length\_bound}, $\alpha = 0.05$, weight
+one, bet equal to the risk) at the true risks stored in
+\texttt{chain\_audit.json}. For the full pooled attack at $k_{\min} = 150$, where
+the true risk is 0.0913, the bound is about 720 draws, well within the cap of
+3{,}000. At $k_{\min} = 100$ the true risk is 0.11619, only 0.004 below the
+tolerance, and the bound is about 43{,}000 draws (43{,}247). The figure is
+sensitive to the fourth decimal: with the risk rounded to 0.116 the same bound gives
+39{,}221, and at 0.091 it gives 704. Both are upper bounds for an idealised bet
+that knows the true risk, not predictions for the capped running bet. The
 release chain of Figure \ref{fig:chain} therefore certifies 150 in almost every
 stream and 100 only by chance. The floor of 100 is safe, but an audit of any
 practical size cannot show it.
