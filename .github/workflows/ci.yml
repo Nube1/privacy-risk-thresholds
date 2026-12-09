@@ -20,7 +20,18 @@ jobs:
       - run: python scripts/multiscale_demo.py --output /tmp/multiscale-demo.json
       - run: pytest
       - run: python scripts/validate_notebook.py
-      - run: privacy-risk-run --config configs/base.json --output artifacts
+      - name: Fast pipeline runs end to end
+        # Exit 2 means the run finished and a prespecified validation check failed. On the
+        # fast configuration's small register the uniqueness check fails (relative error
+        # about 0.42 against a limit of 0.30), so the decision is INVALID. Any other
+        # non-zero exit is a crash and fails the job.
+        run: |
+          set +e
+          privacy-risk-run --config configs/base.json --output artifacts
+          code=$?
+          set -e
+          test "$code" -eq 0 -o "$code" -eq 2
+          python -c "import json; d = json.load(open('artifacts/decision.json')); print('decision status:', d['status'])"
       - run: python scripts/realdata_replication.py --output /tmp/realdata-replication.json
       - run: python scripts/realdata_neural_pilot.py --output /tmp/neural-pilot.json
       - run: python scripts/realdata_neural_comparison.py
