@@ -28,8 +28,8 @@ and what would refute it.
 | A differencing finding is a posterior, not a disclosure | Deductive under a Poisson movement model | Unit-change share and the posterior computed on six monthly vintages | Evidence that movements are not Poisson, which changes the posterior but not its being one |
 | The binomial interval covers only simulation error | Deductive, measured | Nested design separates within and between replicate variance | None; the measured split is design-specific and reported as such |
 | Per-release calibration does not govern a programme | Empirical claim about one synthetic release system, backed by Proposition 10 | Seven policies attacked per release and pooled over six vintages. Choosing by the exact upper bound at a tolerance of 0.12, the per-release rule selects no suppression and the pooled rule a minimum cell count of 40 on the finer grid (50 on the coarse one). About half the pooled excess is extra auxiliary readings; with one reading, pooling the vintages alone takes no suppression from 0.079 to 0.136 | A release system where the pooled attack with one auxiliary reading gains nothing over the best single release, which would need a register whose membership does not change between vintages |
-| The continuous variable, not the key, carries the attack | Empirical, measured by ablation | Withdrawing the exposure reading drops identification from 0.072 to 0.026 and leaves the adversary unable to pass its own decision threshold | A register whose key alone identifies, which is the case a minimum cell count is written for |
-| A misspecified adversary is miscalibrated, not less successful | Empirical, measured under shift | Misstating the dispersion moves the success rate by less than a thousandth and the calibration gap from 0.001 to 0.068 | Evidence that the maximum-posterior choice does move under rescaling, which would contradict the invariance it rests on |
+| The continuous variable, not the key, carries the attack | Empirical, measured by ablation | Withdrawing the exposure reading drops the maximum-posterior match rate from 0.081 to 0.025 (`artifacts-paper/results.json`, `evaluation.ablations`) and leaves the adversary unable to pass its own decision threshold | A register whose key alone identifies, which is the case a minimum cell count is written for |
+| A misspecified adversary is miscalibrated, not less successful | Empirical, measured under shift | Misstating the dispersion leaves the maximum-posterior match rate at 0.079 at all three settings and moves the calibration gap from 0.003 (correct) to 0.073 (half the true dispersion) (`evaluation.shift`) | Evidence that the maximum-posterior choice does move under rescaling, which would contradict the invariance it rests on |
 | A fixed-sample bound does not survive monitoring | Deductive, measured | Peeking twenty times over four thousand attacks makes the fixed bound exclude the truth in a fifth of runs at a nominal five per cent; the confidence sequence in none | None; the confidence sequence is valid by Ville's inequality. The refutable part is the measured error rate, which depends on the peeking schedule |
 | The adversary's acting threshold is a payoff, not one half | Deductive | The threshold follows from the expected payoff; the same attack read at three payoff structures gives three different coverage and precision pairs | None; the refutable part is any claim that a particular payoff structure describes a real adversary |
 | Calibration does not transport without a stated neighbourhood | Deductive under Pinsker's inequality | The declared divergence gives a risk ceiling, and the release that meets the tolerance can absorb only a small one | None; the bound is exact. The refutable part is whether a KL ball describes the shift an institution will face |
@@ -39,11 +39,15 @@ and what would refute it.
 ## What a measurement corrected
 
 The differencing posterior was first computed with one movement rate pooled over all
-published cells, which returned 0.003 and would have dismissed the attack. The rate that
-belongs in it is the rate of the cell where the change appears: those cells are the quiet
-ones, and the per-cell calculation returns 0.61 against a realised share of 1.00. The
-three figures span the range, so the reported quantity is a statement about a fitted
-movement model, and the pipeline reports all three rather than the most convenient one.
+published cells. On the earlier register (the one reported in `paper/main.tex`) that
+returned 0.003 and would have dismissed the attack, against 0.61 for the per-cell
+calculation and a realised single-move share of 1.00. On the current register
+(`artifacts-paper/results.json`, `credit.differencing`, minimum published count 1) the
+pooled rate gives 0.45; evaluating the posterior at each unit-change cell's own rate
+and averaging over those cells gives 0.65; and the realised share is also 0.65. The
+per-cell figure is a mean of per-cell posteriors, not the posterior at one cell's rate.
+The figures depend on the movement model, so the pipeline reports all three rather than
+the most convenient one.
 
 ## What was tried and dropped
 

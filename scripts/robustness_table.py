@@ -54,6 +54,20 @@ def confirmed_floor(data: dict, name: str) -> tuple[int | None, dict | None]:
     return None, None
 
 
+PROVENANCE = {
+    "floors.*.fixed_sequence_subgroup": (
+        "Written by scripts/programme_robustness.py from the selection draw (4,000 "
+        "targets per level, all size classes on the same targets), fixed-sequence from "
+        "k=300 down, requiring the intersection-union upper bound of the worst size "
+        "class to meet the tolerance. Not the subgroup column of the robustness table."),
+    "subgroup_floors_from_200": (
+        "Written by scripts/robustness_table.py from subgroup_stratified: a separate, "
+        "stratified draw for the largest size class, fixed-sequence from k=200 down, "
+        "with every class meeting the tolerance. This is the subgroup column of "
+        "paper/generated/table_robustness.tex. The two entries come from different "
+        "draws and different starting levels, so their floors need not agree."),
+}
+
 def main() -> None:
     data = json.loads(PATH.read_text())
     tau = data["tolerance"]
@@ -73,6 +87,7 @@ def main() -> None:
             floor = k
         subgroup[name] = floor
     data["subgroup_floors_from_200"] = subgroup
+    data["provenance"] = PROVENANCE
 
     confirmed = {}
     for name, _ in ROWS:
