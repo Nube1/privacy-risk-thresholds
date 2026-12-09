@@ -8,7 +8,8 @@ from privacy_risk.transport import exact_diffusion, transport
 
 
 def _single_cell():
-    c0 = np.zeros((8, 8)); c0[3, 2] = 1.0
+    c0 = np.zeros((8, 8))
+    c0[3, 2] = 1.0
     return c0
 
 
@@ -83,5 +84,6 @@ def test_amplitude_posterior_is_about_twenty_times_wider_than_dispersion():
     y = transport_forward(.03, .2) + np.random.default_rng(3).normal(0, .01, 16)
     w = grid_posterior(y, pred, .01)
     d, a = np.array(grid).T
-    sd = np.sqrt(w @ (d - w @ d) ** 2); sa = np.sqrt(w @ (a - w @ a) ** 2)
+    sd = np.sqrt(w @ (d - w @ d) ** 2)
+    sa = np.sqrt(w @ (a - w @ a) ** 2)
     assert sa > 10 * sd

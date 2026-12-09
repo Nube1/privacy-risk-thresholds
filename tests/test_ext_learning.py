@@ -62,11 +62,19 @@ def test_error_at_the_tolerance_stays_below_alpha():
 def test_example_18_3_four_reservations_against_one_budget():
     reg = Registry(total_budget=0.05)
     p50 = reg.register_plan({"floor": 50})
-    a = reg.reserve(p50, 0.0125); assert reg.remaining() == 0.0375; reg.close(a, "failed")
-    a = reg.reserve(p50, 0.0125); assert reg.remaining() == 0.025; reg.close(a, "failed")
+    a = reg.reserve(p50, 0.0125)
+    assert reg.remaining() == 0.0375
+    reg.close(a, "failed")
+    a = reg.reserve(p50, 0.0125)
+    assert reg.remaining() == 0.025
+    reg.close(a, "failed")
     p75 = reg.register_plan({"floor": 75})
-    a = reg.reserve(p75, 0.0125); assert reg.remaining() == 0.0125; reg.close(a, "passed")
-    a = reg.reserve(p75, 0.0125); assert reg.remaining() == 0.0; reg.close(a, "abandoned")
+    a = reg.reserve(p75, 0.0125)
+    assert reg.remaining() == 0.0125
+    reg.close(a, "passed")
+    a = reg.reserve(p75, 0.0125)
+    assert reg.remaining() == 0.0
+    reg.close(a, "abandoned")
     for share in (0.0125, 0.001):
         with pytest.raises(BudgetExhausted):
             reg.reserve(p75, share)

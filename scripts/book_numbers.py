@@ -15,8 +15,6 @@ import re
 import sys
 from pathlib import Path
 
-import numpy as np
-from scipy.stats import binom, norm
 
 from privacy_risk.sequential import anytime_upper, attack_threshold
 from privacy_risk.uncertainty import binomial_lower as lo, binomial_upper as up
@@ -28,8 +26,10 @@ BOOK = ROOT / "book_revised"
 def numbers() -> list[tuple[str, str, str]]:
     """(chapter file, name, text as printed)."""
     r: list[tuple[str, str, str]] = []
-    add = lambda ch, name, text: r.append((ch, name, text))
-    f3 = lambda x: f"{x:.3f}"
+    def add(ch, name, text):
+        return r.append((ch, name, text))
+    def f3(x):
+        return f"{x:.3f}"
     # Chapter 4
     add("ch04-estimate", "ex4.3 exact bound", f"{up(127, 1200):.4f}")
     add("ch04-estimate", "ex4.3 largest passing count",
@@ -59,7 +59,8 @@ def numbers() -> list[tuple[str, str, str]]:
     e = 1 / 1.23
     add("ch08-tolerance", "ex8.7 series share", f3(0.2 / (1 + 0.25 ** e)))
     # Chapter 10
-    odds = lambda p, eps: math.exp(eps) * p / (math.exp(eps) * p + 1 - p)
+    def odds(p, eps):
+        return math.exp(eps) * p / (math.exp(eps) * p + 1 - p)
     add("ch10-dp", "ex10.6 four loans", f3(odds(0.1, 4)))
     add("ch10-dp", "ex10.6 one third four loans", f3(odds(1 / 3, 4)))
     # Chapter 11
@@ -87,7 +88,7 @@ def precision_table() -> tuple[list[dict], str]:
     head = ("\\begin{tabular}{@{}lrrrrrrrl@{}}\n\\toprule\n"
             "$s$ & 150 & 75 & 50 & 20 & 10 & 5 & 1 & Selected \\\\\n\\midrule\n")
     tail = "\\bottomrule\n\\end{tabular}\n"
-    return rows, head + "\n".join(l.removesuffix("%") for l in lines) + "\n" + tail
+    return rows, head + "\n".join(line.removesuffix("%") for line in lines) + "\n" + tail
 
 
 def main() -> int:

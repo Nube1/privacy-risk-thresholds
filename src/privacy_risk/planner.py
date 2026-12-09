@@ -29,8 +29,10 @@ def _shapes(n_in, hidden):
 def _unpack(theta, shapes):
     out, pos = [], 0
     for r, c in shapes:
-        W = theta[pos:pos + r * c].reshape(r, c); pos += r * c
-        bvec = theta[pos:pos + c]; pos += c
+        W = theta[pos:pos + r * c].reshape(r, c)
+        pos += r * c
+        bvec = theta[pos:pos + c]
+        pos += c
         out.append((W, bvec))
     return out
 
@@ -108,7 +110,8 @@ def grouped_split(groups, fractions=(0.6, 0.2, 0.2), seed=0):
     rng = np.random.default_rng(seed)
     rng.shuffle(uniq)
     n = len(uniq)
-    c1 = int(round(fractions[0] * n)); c2 = c1 + int(round(fractions[1] * n))
+    c1 = int(round(fractions[0] * n))
+    c2 = c1 + int(round(fractions[1] * n))
     parts = (uniq[:c1], uniq[c1:c2], uniq[c2:])
     return tuple(np.flatnonzero(np.isin(groups, p)) for p in parts)
 
