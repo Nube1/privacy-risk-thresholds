@@ -1,0 +1,91 @@
+{
+ "code": "Nube1/privacy-risk-thresholds@5b5320dc (peer-review-revisions)",
+ "config": "configs/paper.json, seed replaced",
+ "limits": {
+  "calibration_gap": 0.03,
+  "mean_cell_abs": 1.5,
+  "uniqueness_relative": 0.3
+ },
+ "runs": [
+  {
+   "seed": 20260904,
+   "role": "paper seed",
+   "calibration_gap": 0.007477540498722562,
+   "calibration_pass": true,
+   "mean_cell_error": 0.055059936341919524,
+   "mean_cell_pass": true,
+   "uniqueness_truth": 0.02271907681211684,
+   "uniqueness_model": 0.02738295289321198,
+   "uniqueness_rel_error": 0.20528457734725108,
+   "uniqueness_pass": true,
+   "rel_error_all_fractions": [
+    0.1307810035693566,
+    0.20528457734725108,
+    0.07708952470298615,
+    0.24791716651820328,
+    0.15644564020198742
+   ],
+   "model_above_truth_all": true
+  },
+  {
+   "seed": 20261209,
+   "role": "fresh, fixed in advance",
+   "calibration_gap": 0.005028996200359331,
+   "calibration_pass": true,
+   "mean_cell_error": 0.050592927760728656,
+   "mean_cell_pass": true,
+   "uniqueness_truth": 0.02105652013298855,
+   "uniqueness_model": 0.02823271091886602,
+   "uniqueness_rel_error": 0.3408061132871984,
+   "uniqueness_pass": false,
+   "rel_error_all_fractions": [
+    0.2559358804165554,
+    0.3408061132871984,
+    0.3594569683177697,
+    0.3843366100677773,
+    0.22147120743356102
+   ],
+   "model_above_truth_all": true
+  },
+  {
+   "seed": 20261210,
+   "role": "fresh, fixed in advance",
+   "calibration_gap": 0.004648338086547832,
+   "calibration_pass": true,
+   "mean_cell_error": 0.2470268141041032,
+   "mean_cell_pass": true,
+   "uniqueness_truth": 0.019801980198019802,
+   "uniqueness_model": 0.02737117295568935,
+   "uniqueness_rel_error": 0.38224423426231213,
+   "uniqueness_pass": false,
+   "rel_error_all_fractions": [
+    0.6846420794575099,
+    0.38224423426231213,
+    0.45585298395162,
+    0.3839237432072217,
+    0.24201863456267736
+   ],
+   "model_above_truth_all": true
+  },
+  {
+   "seed": 20261211,
+   "role": "fresh, fixed in advance",
+   "calibration_gap": 0.007028103933553928,
+   "calibration_pass": true,
+   "mean_cell_error": 0.008929848982580424,
+   "mean_cell_pass": true,
+   "uniqueness_truth": 0.021113942482708408,
+   "uniqueness_model": 0.027517773338369644,
+   "uniqueness_rel_error": 0.30329867862933474,
+   "uniqueness_pass": false,
+   "rel_error_all_fractions": [
+    0.004843871541107543,
+    0.30329867862933474,
+    0.3647962746600836,
+    0.25371084632213,
+    0.21014320801123207
+   ],
+   "model_above_truth_all": true
+  }
+ ]
+}

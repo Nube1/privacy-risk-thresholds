@@ -1,0 +1,36 @@
+\section{Learning when an assumption fails}
+Each incident opens a choice among three revisions. A new information source changes the declared scenario and may require a new access route. Excess success only on longer histories calls for re-examining dependence, retained identifiers and the unit used to draw independent histories. A disproportionate loss in one group calls for a valuation review or a binding subgroup limit even if the mean probability was correctly estimated.
+
+For each change, freeze the earlier version, identify the evidence that triggered revision, and state which future observation would contradict the new explanation. Separate the histories used to learn the change from those used to confirm it. A new scenario consumes an allocation before confirmation begins. An analyst may update a transition distribution from evidence of changing exposure, but incident reports alone are selected observations. Estimate prevalence or recalibrate probabilities using a defined sampling frame, and retain a sensitivity analysis for unobserved reports. Changes in social priorities require renewed authority rather than an automatic parameter update.
+
+Grace can now ask a concrete question six months later: which open releases were reassessed when the tolerance, adversary or transition law changed? A decision register that links policy versions to issued products makes the answer recoverable. A list of updated model coefficients alone does not.
+
+\section{A rule for learning}\label{new:learnrule}
+The three revisions above can be written as one rule. Its state at version $v$ is
+\[
+ \Theta_v=(\mathcal A_v,\;Q_v,\;L_v,\;\tau_v,\;w),
+\]
+where $\mathcal A_v$ is the declared set, $Q_v$ the law that generates target histories and changing information, $L_v$ the loss schedule, $\tau_v$ the signed tolerances, and $w$ a spending sequence with $\sum_jw_j\le1$. Every decision $d$ records the version $v(d)$ in force when it was signed. The rule has three update steps. They differ in who may make the change.
+
+\paragraph{U1. Expanding the declared set.} A challenge $c$ is registered with its information, success event and a share $\alpha w_c$ of the error budget. It is tested on fresh target histories that played no part in proposing it. If the test establishes that $c$ exceeds its tolerance, or that it exceeds the declared baseline by more than the registered margin, then $\mathcal A_{v+1}=\mathcal A_v\cup\{c\}$. The step also defines a reassessment set
+\[
+ D_c=\{d\ \text{open}:\ c\notin\mathcal A_{v(d)}\ \text{and the access history of $d$ supplies the information $c$ uses}\}.
+\]
+Each decision in $D_c$ receives a deadline. No new access is granted under it until it has been reassessed against $\mathcal A_{v+1}$. The analyst applies this step. Its trigger is a registered test, not a judgement after the fact.
+
+\paragraph{U2. Updating the transition law.} Changes in exposure and activity are estimated only from histories sampled under a defined frame, never from incident reports alone. For the per-vintage gain of Section~\ref{new:experiment}, a $\mathrm{Beta}(a,b)$ prior and $x$ gains in $n$ sampled histories give a $\mathrm{Beta}(a+x,\,b+n-x)$ posterior. Its upper quantile sets the gain used by the next registered challenge. The posterior plans the next audit, and it does not certify. Eligibility still needs fresh confirmation under U1's error accounting.
+
+\paragraph{U3. Proposing a tolerance.} When evidence changes an estimate in the loss schedule, such as the severity $H$ for a subgroup or the cost $S$ of withholding, the rule computes the implied tolerance $\tilde\tau_{v+1}$ from the schedule of Chapter~\ref{ch:tolerance}. If $|\tilde\tau_{v+1}-\tau_v|>b\,\tau_v$ for a registered band $b$, or a severity falls outside the range that was signed, the rule refers the case to the authority. In every case $\tau_{v+1}=\tau_v$ until a signed amendment says otherwise. The formula proposes and the authority decides. This keeps the separation the section began with: a parameter can be estimated, but a change in whose loss counts, or by how much, needs renewed authority.
+
+\begin{proposition}[Error control across versions]\label{new:prop-learn}
+Suppose each certificate $j$, at whatever version it is issued, comes from a test that is valid at level $\alpha w_j$ for its registered scenario given everything recorded before its outcomes. Suppose also that $\sum_jw_j\le1$ for a spending sequence fixed in advance. Then the probability that the rule ever certifies a registered scenario whose risk exceeds its tolerance is at most $\alpha$, however the updates U1 to U3 choose later scenarios, laws and tolerances.
+\end{proposition}
+
+\begin{proof}
+Let $F_j$ be the event that certificate $j$ is issued while its scenario exceeds its tolerance. Conditional validity gives $\Pr(F_j)\le\alpha w_j$ even though the scenario, law and tolerance of certificate $j$ depend on earlier outcomes, because its own outcomes are fresh. The union bound gives $\Pr(\bigcup_jF_j)\le\alpha\sum_jw_j\le\alpha$. An infinite programme can use $w_j=6/(\pi^2j^2)$, or the betting gate of Chapter~\ref{ch:monitoring}, which spends the budget in the same way.
+\end{proof}
+
+The proposition covers registered scenarios only. It says nothing about an adversary outside $\mathcal A_v$. That gap is the reason for U1 and for the held-out challenge of Section~\ref{new:experiment}, and the reassessment set $D_c$ bounds how long a known gap can stay open. The rule is structural as well as parametric. U1 changes what is declared, U2 changes the law that generates histories, and U3 changes the promise, but only through the authority.
+
+The committee study supplies the numbers for U1. In its low register, the challenge declared at a per-vintage gain of 0.008 approves a ten-vintage request with probability 0.098. Once a failed held-out challenge adds the evaluator's gain of 0.016 to the declared set, that probability falls to $4.5\times10^{-6}$. For U2, an illustrative frame sample of 2,000 histories with 31 gains moves a $\mathrm{Beta}(1,99)$ prior, with mean 0.010, to a posterior with mean 0.015 and upper 95 per cent quantile 0.020. The next challenge would then be registered at a gain of 0.020, above the evaluator's 0.016, and its certificate would still need fresh histories. For U3, the schedule of Chapter~\ref{ch:tolerance} with $H=50$ and $S=2$ implies a tolerance of 0.0385. A revised subgroup severity of $H=100$ implies 0.0196, a change of 49 per cent. Against a band of 25 per cent, the rule refers the case to the authority, and the tolerance stays at 0.0385 until the authority signs.
+% source: experiment/last_mile.json (learning); approval probabilities as in Section 13.8 (exact binomial)

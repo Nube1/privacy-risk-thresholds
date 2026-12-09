@@ -1,0 +1,13 @@
+\begin{definition}[A release decision]\label{new:def-decision}
+For a versioned product or series $R$, write a decision as
+\[
+ D=(R,\mathcal A,T,E,\Pi,h,s,a).
+\]
+Here $\mathcal A$ specifies the adversaries and their information, $T$ the target population and sampling unit, and $E$ the experiment, counts, estimates and uncertainty bounds. The policy $\Pi$ fixes the harms, tolerances, eligible access routes and error allocation. The horizon $h$ specifies which products and dates are included; $s$ identifies the authority and its mandate. The action $a$ takes a value such as authorise, restrict access, withhold or refer. Changing the route or the disclosed fields changes $R$ and requires a new assessment.
+\end{definition}
+
+For each required scenario $j$, let $U_j$ bound the probability for its stated target and let $\tau_j$ be the tolerance signed before the audit. The evidence gate opens if every required test is valid and every $U_j\leq\tau_j$. A passing gate makes the product eligible. The authorised person can still withhold it. An expired mandate, missing subgroup assessment or unresolved conflict sends the case for review. These distinctions let Grace reconstruct both what the evidence permitted and what the chair chose.
+
+Consider an illustrative record. The statistician registers 100 independent trials for one harm, a one-sided error level of 0.05 and a tolerance of 0.04. Zero successes give $U=1-0.05^{1/100}=0.0295$. That row passes. If the authority covers a secure-room analysis only, the same row cannot authorise public download. If the public route is requested, the auditor can identify exactly which element of $D$ has changed. No inference about the new route follows from the original count.
+
+For a programme, substitute the entire release history for $R$, name the information available across that history and collect evidence on the resulting event. The signatory needs authority over the combined access. Chapter~\ref{ch:programmes} gives a case in which every marginal record is compatible with two candidates and the pooled record identifies one.

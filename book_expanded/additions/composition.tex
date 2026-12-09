@@ -1,0 +1,26 @@
+\section{A composition law requires an event}\label{new:nested}
+A programme decision governs one event, and the event has to be named before any composition rule is used. Three events recur in this book, and each has its own law.
+
+\begin{enumerate}
+\item \emph{The pooled event} $E_{\mathrm{pool}}$: the registered procedure, using everything the recipient can access across the series and any identifier that links it, names the target. This is the event a programme tolerance governs whenever releases can be linked. By Proposition~\ref{prop:nopool} no function of the per-release risks bounds its probability. Under the candidate-set attack that probability is at least $\max_i R_i$ and does not fall as releases are added. On the Census file, with a shared record identifier, it reached 0.709 against a union bound of 0.381 (Chapter~\ref{ch:public}). Its probability must be estimated from the joint attack on fresh target histories.
+\item \emph{The union of single-release successes} $E_{\cup}$: at least one release, attacked alone, names the target. Its probability is at most $\sum_i R_i$ whatever the dependence. It governs a recipient who cannot link the releases, for example where keyed pseudonyms rotate and no published field relinks a record. A risk budget divided among releases controls this event only.
+\item \emph{A threshold model of the union}: the special case derived below, in which the union probability equals $\max_i R_i$.
+\end{enumerate}
+
+The rule for a committee follows. Use $E_{\mathrm{pool}}$ whenever any identifier or published field links records across the accessible releases, and measure it. Use $E_{\cup}$ only when the record shows that linkage is not possible for the declared recipient. Use the threshold law only as a description of $E_{\cup}$ under its stated assumption, never as an estimate of $E_{\mathrm{pool}}$. The candidate-set intersection is not the event that every release succeeds: in the two-set example below neither release identifies the target uniquely, and the pooled procedure does.
+
+The estimand in Definition~\ref{new:def-decision} is the success probability for a target drawn from the declared population $T$. The probability that at least one member of $T$ is identified is a different event. It grows with the size of $T$ and needs its own tolerance if the institution wants to govern it.
+
+\subsection{The threshold model and where it stops}
+Suppose a target has a latent susceptibility $V$ with distribution function $F$. On release $i$ the declared procedure succeeds exactly when $V>t_i$. These are nested events. Consequently
+\[
+ \Pr\bigl(\text{at least one individual success}\bigr)
+    =1-F(\min_i t_i)=\max_i\Pr(V>t_i).
+\]
+The equality follows because the least threshold contains every other success event. It requires no independent draws across vintages. With identical protection the union probability stays fixed however many copies are supplied.
+
+Now let two products for the same target leave candidate sets $\{a,b\}$ and $\{a,c\}$ with the correct identity $a$. Neither permits a unique identification alone. Their intersection does. Here the union of the two individual uniqueness events is empty and the pooled uniqueness event occurs. This example locates the precise boundary of the latent-threshold result. Even exact marginal probabilities cannot recover the information in the intersection. The threshold law therefore describes $E_{\cup}$, and it understates $E_{\mathrm{pool}}$ by as much as the intersection adds.
+
+A more general model separates record susceptibility $V$ and the history $K_i$ of information available at vintage $i$. Let $s_i(v,k)$ denote the conditional success probability of the registered pooled procedure. Its risk is $\int s_i(v,k)\,dP_{V,K_i}(v,k)$. One can sample a target once, generate its complete history under a specified transition law for $K_i$, then score the final procedure once. Generating each vintage on unrelated targets estimates a different quantity. Marginal distributions of $V$ and $K_i$ alone leave their association unidentified. Sensitivity analysis should vary that association or the transition law and report where the decision changes.
+
+\paragraph{Programme decision.} Reuse Definition~\ref{new:def-decision} with $R=(R_1,\ldots,R_k)$ and a pooled estimand for each required harm. Fresh independent target histories give the binomial audit unit when their sampling law supports it. Set the programme tolerance before measurement, attach the horizon and collect one signature with standing over the whole series. If issuing repeated certificates, allocate statistical error across opportunities or use the registered sequential rule. This controls repeated eligible decisions under the audited model. A separate bound or measurement is needed for harm to a target over the programme.

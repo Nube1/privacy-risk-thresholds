@@ -1,0 +1,42 @@
+\section{A joint law for the pooled attack}\label{new:joint}
+Proposition~\ref{prop:nopool} shows that the per-release risks do not determine the pooled risk. It does not say what does. For the candidate-set attack of this chapter, the missing quantity can be named exactly. That turns the warning into a law the institution can evaluate before it publishes.
+
+Fix a target $t$ and the releases $1,\ldots,k$ that contain it. With exact keys, release $i$ leaves a candidate set $C_i(t)$ that contains $t$ and $n_i(t)=|C_i(t)|-1$ other records out of $N$. A record $j\neq t$ is a \emph{co-member} of $t$ if it lies in every $C_i(t)$. Write
+\[
+ S_t=\sum_{j\neq t}\prod_{i=1}^{k}\mathbf 1\{j\in C_i(t)\}
+\]
+for the number of co-members. If a history adversary also knows the vintages in which the target was live, the same definition applies with each $C_i(t)$ restricted to records whose presence pattern matches. Section~\ref{c19:sec-presence} uses the same restriction for the pooled attack with presence and absence.
+
+\begin{proposition}[The co-membership law]\label{new:prop-joint}
+Let the adversary choose uniformly within the intersection of the candidate sets, and draw targets from $T$. Then:
+\begin{enumerate}
+\item[(i)] the pooled risk is $R_{\mathrm{pool}}=\mathrm E_T\{(1+S_T)^{-1}\}$, and each release's risk is $R_i=\mathrm E_T\{(1+n_i(T))^{-1}\}$;
+\item[(ii)] for each target, $\max\bigl(0,\sum_i n_i(t)-(k-1)N\bigr)\le S_t\le\min_i n_i(t)$. Hence
+\[
+ \mathrm E_T\Bigl\{\frac1{1+\min_i n_i(T)}\Bigr\}\;\le\;R_{\mathrm{pool}}\;\le\;\mathrm E_T\Bigl\{\frac1{1+\max(0,\sum_i n_i(T)-(k-1)N)}\Bigr\},
+\]
+and the left side is at least $\max_iR_i$;
+\item[(iii)] $R_{\mathrm{pool}}\ge\Pr(T\text{ is in some release})/(1+\bar S)$, where $\bar S$ is the mean number of co-members over targets that appear in some release;
+\item[(iv)] if, given the target, other records are co-members independently with probability $p_t$, then $\mathrm E\{(1+S_t)^{-1}\}=g_N(p_t)=\{1-(1-p_t)^{N+1}\}/\{(N+1)p_t\}$. Independence of release membership across releases gives $p_t=\prod_i n_i(t)/N$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Given $t$, the intersection contains $t$ and its $S_t$ co-members, and a uniform choice names $t$ with probability $1/(1+S_t)$. A single release is the case $k=1$. (ii) Each co-member lies in the smallest set, which gives the upper bound on $S_t$. The Bonferroni inequality applied to the $N$ other records gives the lower bound. The map $s\mapsto1/(1+s)$ is decreasing, and the smallest set gives exactly the largest single-release success for that target. (iii) The map is convex, so Jensen's inequality applies over targets that appear in some release; targets in no release contribute zero. (iv) $S_t$ is then binomial with $N$ trials, and $\mathrm E\{1/(1+S)\}=\sum_s\binom Ns p^s(1-p)^{N-s}/(s+1)=\{1-(1-p)^{N+1}\}/\{(N+1)p\}$.
+\end{proof}
+
+The law locates the gap of Proposition~\ref{prop:nopool} in one term. The marginal counts $n_i(t)$ fix each release's risk. They also bound the number of co-members, but loosely. When the sets can overlap only in $t$, which happens when $\sum_in_i(t)\le(k-1)N$, the upper envelope is 1. That is the proposition's construction. What fixes the pooled risk is how the published fields covary across records: whether records that share the target's class in one release also share it in the next. Independence is one value of that covariation, not a safe default. It overstates the pooled risk when the published fields are positively associated, and understates it when they are designed to cut across one another.
+
+\begin{table}[htbp]\centering\small
+\caption{The co-membership law on the Census composition of Chapter~\ref{ch:public}: four releases with a shared record identifier and minimum class size three, and the same 5,000 targets. Targets in no release count as zero.}\label{new:tab-comember}
+\input{experiment/comembership.tex}
+\end{table}
+
+Table~\ref{new:tab-comember} applies the law to the Census composition. The pooled attack identifies 0.709 of targets, and the law reproduces that figure exactly from the co-member counts. The marginal counts alone allow anything from 0.228, the nested case, to 0.792. Two releases that share most of a key are strongly associated. Targets in two or more releases have 0.27 co-members on average, against 0.0007 under independence. So independence lands on the upper envelope here and overstates the pooled risk by 0.08. The Jensen bound of part (iii) needs only the mean co-member count. It gives 0.393, well above the nested lower limit.
+
+Example~\ref{ex:nine-loans} shows the other direction. Each release leaves two other candidates among eight loans, so independence predicts a quarter-squared co-membership and a pooled risk of 0.783. The two published coordinates are orthogonal by design, so no loan shares both, and the pooled risk is 1. An institution that assumed independence would have understated this programme.
+% source: experiment/last_mile.json (census, nine_loans); experiment/last_mile.py
+
+\paragraph{What the institution computes.} The institution holds the microdata, so it can count co-members for any proposed set of releases before publishing them: a join of the proposed keys, followed by a count within each joint class. No model of the adversary's reading error is needed for exact keys. The law also shows which design changes move the pooled risk. Coarsening a field shared by two releases increases co-membership and lowers the risk. Adding a release whose field cuts across the others decreases co-membership, and can raise the risk to 1 even when the new release is safe alone. Rotating keyed pseudonyms removes the intersection, so the governing event becomes $E_\cup$ (Section~\ref{new:nested}).
+
+\paragraph{Where the law stops.} The law covers exact-key candidate sets with a uniform choice. With noisy auxiliary readings, the adversary weights candidates rather than eliminating them. Membership in a candidate set is then replaced by the likelihood ratio of the candidate's published values against the target's readings, and the pooled risk is the general integral $\int s(v,k)\,dP_{V,K}$ of Section~\ref{new:nested}. Under that integral, co-membership becomes the joint distribution of the per-release likelihood ratios across records. The law still names what to estimate: the dependence of the published evidence across releases among records similar to the target. It can no longer be evaluated with a single count. The joint attack on fresh target histories remains the estimator for the decision; the law explains its result and screens proposed designs before the attack is run.
